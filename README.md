@@ -1,66 +1,64 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🍦 Website bán đồ uống giải khát Mixue Việt Nam
+Bài tập lớn: Lập trình Web với PHP và MySQL (Học kì 2 - Năm 3 - Học viện Ngân hàng)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Mục lục
+* [Thông tin cơ bản](#thông-tin-cơ-bản)
+* [Techstack](#techstack)
+* [Hướng dẫn sử dụng](#hướng-dẫn-sử-dụng)
 
-## About Laravel
+## Thông tin cơ bản
+Website bán đồ uống giải khát Mixue Việt Nam với các tính năng chính:
+- Đăng ký, đăng nhập, quên mật khẩu với mã OTP gửi qua email, mật khẩu được hash bằng *Bcrypt* và *Argon2*, xác thực captcha khi đăng ký bằng [Cloudflare Turnstile](https://www.cloudflare.com/vi-vn/products/turnstile/)
+- Lựa chọn cửa hàng, thêm sản phẩm vào giỏ hàng, tùy chỉnh số lượng và các option đường, đá
+- Tự động tính phí vận chuyển theo khoảng cách từ cửa hàng tới địa chỉ nhận hàng bằng API của [Google Maps Platform](https://mapsplatform.google.com/)
+- Thanh toán khi nhận hàng (COD) hoặc thanh toán trực tuyến qua [VNPAY](https://vnpay.vn/), áp dụng giảm giá thành viên và voucher khuyến mại
+- Gửi đơn hàng vào group Telegram qua [Telegram Bot API](https://core.telegram.org/bots/api) để nhân viên nhận hoặc hủy đơn, tự động cập nhật trạng thái đơn hàng vào database
+- Gửi email xác nhận tình trạng đơn hàng, tra cứu trạng thái và lịch sử đơn hàng
+- Trang quản trị CRUD cửa hàng, nhân viên, sản phẩm, hóa đơn, tài khoản, thống kê và xuất báo cáo thu chi theo từng khoảng thời gian
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Disclaimer: Dự án này không phải là original content của nhóm mà chỉ là phiên bản chỉnh sửa của source đã có sẵn. Cảm ơn tới tác giả của project là [Nguyễn Hoài Nam](https://github.com/unclecatvn)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Nhóm tác giả**
+- [Nguyễn Hoàng Tâm](https://github.com/nghtamm)
+- [Nguyễn Huy Phước](https://github.com/DurkYerunz)
+- [Lương Ngọc Tuấn](https://github.com/TuanChill)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Techstack
+- HTML, CSS, JavaScript, Bootstrap
+- Ngôn ngữ lập trình PHP 8.1, Laravel 10
+- Laravel Admin, Laravel Horizon
+- MySQL, Redis
+- Amazon Web Services (AWS)
 
-## Learning Laravel
+## Hướng dẫn sử dụng
+Yêu cầu: [PHP 8.1+](https://www.php.net/downloads.php), [Composer](https://getcomposer.org/download/), MySQL, Redis
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Cài đặt:
+```bash
+cp .env.example .env
+composer install
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+# Khuyến cáo sử dụng WSL hoặc distro Linux để tránh xảy ra lỗi, nếu vẫn muốn tiếp tục cài đặt trên Windows
+composer install --ignore-platform-reqs
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+php artisan key:generate
+```
 
-## Laravel Sponsors
+Chuẩn bị database và cấu hình:
+- Import file `database/example/mixue.sql` vào MySQL
+- Điền thông tin database, Redis, mail và các API key Google Maps, Cloudflare Turnstile, Telegram trong `.env`
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Khởi chạy:
+```bash
+# Chạy migrations
+php artisan migrate
 
-### Premium Partners
+# Chạy website tại http://localhost:8000, trang quản trị tại /admin
+php artisan serve
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+# Chạy queue để xử lý các job nền như gửi email, tự động hủy đơn
+php artisan queue:work
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Theo dõi queue bằng Laravel Horizon, không bắt buộc
+php artisan horizon
+```
